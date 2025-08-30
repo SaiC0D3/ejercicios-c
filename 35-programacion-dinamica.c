@@ -110,14 +110,14 @@ int main(void) {
     switch (method) {
     case RECURSIVE:
 
-        csc = clock(); // cpu start
-        ts = time(NULL); // wall start
-        term = FibonacciRecursive(num);
-        cec = clock(); // cpu exit
-        te = time(NULL); // wall exit
+        csc = clock();     // cpu start - tiempo de CPU inicial
+        ts = time(NULL);   // wall start - tiempo real inicial
+        term = FibonacciRecursive(num); // función a medir
+        cec = clock();     // cpu exit - tiempo de CPU final
+        te = time(NULL);   // wall exit - tiempo real final
 
-        E_wall = (long)(te - ts);
-        E_cpu = (float)(cec - csc) / CLOCKS_PER_SEC;
+        E_wall = (long)(te - ts); // diferencia de tiempo real
+        E_cpu = (float)(cec - csc) / CLOCKS_PER_SEC; // diferencia de tiempo CPU
 
         printf("\nThe %lu-th term of Fibonacci serie is: %lu", num, term);
         printf("\n%lu - Elapsed CPU Time %f Wall Time %ld\n", num, E_cpu, E_wall);
